@@ -5,7 +5,7 @@ export const site = {
   socialProof: "Trusted by 1,200+ freelancers recovering $4.2M+ in overdue invoices",
   links: {
     signIn: "/sign-in",
-    signUp: "/sign-up",
+    signUp: "/sign-in",
     demo: "/#demo",
   },
 } as const;
