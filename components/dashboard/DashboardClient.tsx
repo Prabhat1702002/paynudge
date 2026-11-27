@@ -43,11 +43,9 @@ export function DashboardClient({
   const [busyIds, setBusyIds] = useState<ReadonlySet<string>>(new Set());
   const [toast, setToast] = useState<Toast | null>(null);
 
-  // Pick up fresh server data after router.refresh().
   useEffect(() => setInvoices(initialInvoices), [initialInvoices]);
   useEffect(() => setSentAt(initialSentAt), [initialSentAt]);
 
-  // The cron may have changed things while this tab was in the background.
   useEffect(() => {
     const refresh = () => document.visibilityState === "visible" && router.refresh();
     document.addEventListener("visibilitychange", refresh);
@@ -75,7 +73,6 @@ export function DashboardClient({
 
   async function setPaid(invoice: Invoice, paid: boolean) {
     setBusy(invoice.id, true);
-    // Optimistic: the row turns green and the KPIs update immediately.
     replace({
       ...invoice,
       status: paid ? "paid" : invoice.due_date < today ? "overdue" : "pending",
@@ -117,7 +114,7 @@ export function DashboardClient({
   async function signOut() {
     try {
       await api("/auth/signout", "POST");
-      router.replace("/login");
+      router.replace("/sign-in");
       router.refresh();
     } catch (cause) {
       setToast({ message: (cause as Error).message, error: true });
