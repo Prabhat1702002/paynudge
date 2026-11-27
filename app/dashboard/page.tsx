@@ -10,12 +10,12 @@ import { INVOICE_COLUMNS, type Invoice } from "@/lib/types";
 export const metadata: Metadata = { title: "Dashboard · PayNudge" };
 export const dynamic = "force-dynamic";
 
-const PAGE = 1000; // Supabase's default maximum rows per request.
+const PAGE = 1000;
 
 export default async function DashboardPage() {
   const supabase = await createClient();
   const user = await getSessionUser(supabase);
-  if (!user) redirect("/login");
+  if (!user) redirect("/sign-in");
 
   const today = dateInZone(new Date(), config.timeZone);
 
